@@ -1,0 +1,134 @@
+{
+  "telegram": {
+    "allowed_chat_ids": [123456789],
+    "incoming_media_dir": "./incoming_media"
+  },
+  "agent": {
+    "model_provider": "ollama",
+    "model_id": "qwen3-coder-next:cloud",
+    "instructions_md_path": "./AGENT_INSTRUCTIONS.md",
+    "single_user_mode": true,
+    "fixed_user_id": "owner",
+    "fixed_session_id": "owner-telegram",
+    "ai_timeout_seconds": 600,
+    "max_output_tokens": 1800,
+    "max_input_tokens": 24000,
+    "token_safety_margin": 2000,
+    "chars_per_token": 3.8,
+    "max_attachment_chars": 1400,
+    "enable_skill_tools": true,
+    "log_level": "INFO"
+  },
+  "tools": {
+    "tools_base_dir": ".",
+    "temp_files_dir": "./temp_files",
+    "agno_tools": [
+      {
+        "import": "agno.tools.websearch:WebSearchTools",
+        "kwargs": {
+          "backend": "auto",
+          "region": "us-en",
+          "timeout": 20
+        }
+      },
+      {
+        "import": "agno.tools.crawl4ai:Crawl4aiTools",
+        "kwargs": {
+          "enable_crawl": true,
+          "headless": true,
+          "timeout": 60
+        }
+      },
+      {
+        "import": "agno.tools.trafilatura:TrafilaturaTools",
+        "kwargs": {
+          "enable_extract_text": true,
+          "enable_html_to_text": true
+        }
+      },
+      {
+        "import": "agno.tools.docling:DoclingTools",
+        "kwargs": {
+          "enable_convert_to_markdown": true,
+          "enable_convert_to_text": true
+        }
+      },
+      {
+        "import": "agno.tools.visualization:VisualizationTools",
+        "kwargs": {
+          "enable_create_bar_chart": true,
+          "enable_create_line_chart": true,
+          "enable_create_pie_chart": true
+        }
+      },
+      {
+        "import": "agno.tools.python:PythonTools",
+        "kwargs": {
+          "base_dir": "${TOOLS_BASE_DIR}",
+          "restrict_to_base_dir": true,
+          "include_tools": [
+            "run_python_code",
+            "pip_install_package"
+          ]
+        }
+      },
+      {
+        "import": "agno.tools.file:FileTools",
+        "kwargs": {
+          "base_dir": "${TOOLS_BASE_DIR}",
+          "enable_delete_file": false,
+          "enable_save_file": true,
+          "enable_read_file": true,
+          "enable_list_files": true,
+          "enable_search_files": true
+        }
+      }
+    ],
+    "custom_tools": [
+      {
+        "import": "bot_service.python_experiment_tools:PythonExperimentTools",
+        "kwargs": {
+          "temp_dir": "${TEMP_FILES_DIR}",
+          "auto_install_missing": true,
+          "max_timeout_seconds": 240
+        }
+      },
+      {
+        "import": "bot_service.telegram_file_tools:TelegramFileTools",
+        "kwargs": {
+          "bot_token": "${ENV:TELEGRAM_BOT_TOKEN}",
+          "default_chat_id": 123456789,
+          "base_dir": "${TOOLS_BASE_DIR}",
+          "restrict_to_base_dir": true,
+          "max_file_size_mb": 45
+        }
+      },
+      {
+        "import": "bot_service.scheduler_tool:SchedulerTool",
+        "kwargs": {
+          "temp_dir": "${TEMP_FILES_DIR}"
+        }
+      },
+      {
+        "import": "bot_service.browser_tool:BrowserTool",
+        "kwargs": {
+          "temp_dir": "${TEMP_FILES_DIR}"
+        }
+      },
+      {
+        "import": "bot_service.shell_tool:ShellTool",
+        "kwargs": {
+          "working_dir": "${TOOLS_BASE_DIR}",
+          "max_timeout_seconds": 120
+        }
+      },
+      {
+        "import": "bot_service.system_tool:SystemTool"
+      }
+    ]
+  },
+  "skills": {
+    "enable_local_skills": true,
+    "local_skills_path": "./skills"
+  }
+}

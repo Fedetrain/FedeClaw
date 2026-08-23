@@ -1,0 +1,48 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Secrets
+.env
+
+# Local configuration (copy bot_config.example.json -> bot_config.json)
+bot_config.json
+
+# Databases: conversation history and agent memory
+*.db
+*.sqlite
+*.sqlite3
+
+# Runtime artifacts
+incoming_media/
+temp_files/
+charts/
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
